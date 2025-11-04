@@ -1,0 +1,35 @@
+.breadcrumb {
+  padding: 0.75rem 2rem;
+  background-color: transparent;
+  color: #475569;
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.separator {
+  color: #94a3b8;
+}
+
+span[aria-current='page'] {
+  font-weight: 600;
+  color: #0f172a;
+}

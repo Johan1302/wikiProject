@@ -1,0 +1,16 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <div class="logo">Wiki</div>
+  <span class="spacer"></span>
+  <div class="title">Arquitectura</div>
+</mat-toolbar>
+
+<app-breadcrumb [breadcrumbs]="breadcrumbs()"></app-breadcrumb>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <app-sidebar></app-sidebar>
+  </aside>
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
