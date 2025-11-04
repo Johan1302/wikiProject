@@ -1,0 +1,25 @@
+<div class="content-viewer">
+  <div class="loading" *ngIf="loading(); else contentBlock">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <ng-template #contentBlock>
+    <div *ngIf="error(); else articleBlock" class="error">
+      {{ error() }}
+    </div>
+  </ng-template>
+
+  <ng-template #articleBlock>
+    <article *ngIf="content() as article">
+      <header>
+        <h1>{{ article.title }}</h1>
+      </header>
+      <mat-divider></mat-divider>
+      <section class="body">
+        <p *ngFor="let paragraph of (article.body ? article.body.split('\n\n') : [])">
+          {{ paragraph }}
+        </p>
+      </section>
+    </article>
+  </ng-template>
+</div>

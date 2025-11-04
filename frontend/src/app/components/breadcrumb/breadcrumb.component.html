@@ -1,0 +1,11 @@
+<nav class="breadcrumb" aria-label="Ruta de navegación" *ngIf="breadcrumbs.length">
+  <ol>
+    <li *ngFor="let crumb of breadcrumbs; let last = last">
+      <a *ngIf="crumb.url && !last; else current" [routerLink]="crumb.url">{{ crumb.label }}</a>
+      <ng-template #current>
+        <span [attr.aria-current]="last ? 'page' : null">{{ crumb.label }}</span>
+      </ng-template>
+      <span class="separator" *ngIf="!last">›</span>
+    </li>
+  </ol>
+</nav>

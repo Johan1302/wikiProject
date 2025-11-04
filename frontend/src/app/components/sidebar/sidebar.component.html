@@ -1,0 +1,45 @@
+<div class="sidebar-container">
+  <div class="sidebar-header">
+    <h2>Apartados</h2>
+    <button mat-icon-button aria-label="Actualizar" (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  <div class="loader" *ngIf="(loading$ | async); else sidebarContent">
+    <mat-spinner diameter="36"></mat-spinner>
+  </div>
+
+  <ng-template #sidebarContent>
+    <div *ngIf="(error$ | async) as error" class="error">
+      <span>{{ error }}</span>
+      <button mat-stroked-button color="primary" (click)="refresh()">Reintentar</button>
+    </div>
+
+    <ng-container *ngIf="(sections$ | async) as sections">
+      <mat-accordion *ngIf="sections.length; else emptyState" multi>
+        <mat-expansion-panel *ngFor="let section of sections; trackBy: trackSection">
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ section.title }}</mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-nav-list>
+            <a
+              mat-list-item
+              *ngFor="let entry of section.entries; trackBy: trackEntry"
+              [routerLink]="['/wiki', section.id, entry.id]"
+              routerLinkActive="active"
+            >
+              {{ entry.title }}
+            </a>
+          </mat-nav-list>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </ng-container>
+  </ng-template>
+
+  <ng-template #emptyState>
+    <div class="empty" *ngIf="(loaded$ | async)">
+      No hay apartados disponibles por el momento.
+    </div>
+  </ng-template>
+</div>
